@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💎 FutureCurrency - Valyuta Bozori</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Particle Background -->
+    <canvas id="particleCanvas"></canvas>
+    
+    <!-- Header with Language Selector -->
+    <header class="header">
+        <div class="logo">💎 FutureCurrency</div>
+        <nav class="nav">
+            <select id="languageSelect" class="language-select">
+                <option value="uz">O'zbek</option>
+                <option value="en">English</option>
+            </select>
+            <!-- <button class="theme-toggle" id="themeToggle">🌙</button> -->
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Section 1: Large Digital Clock & Date & Weather -->
+        <section class="hero-section">
+            <!-- Katta raqamli soat va sana ma'lumotlari -->
+            <div class="clock-weather-wrapper">
+                <div class="clock-wrapper">
+                    <div class="digital-clock" id="digitalClock">04:43:23</div>
+                    <div class="date-info" id="dateInfo">
+                        <div class="date-line" id="dayOfWeek">Shanba</div>
+                        <div class="date-line" id="fullDate">2025-yil 1-dekabr</div>
+                    </div>
+                </div>
+
+                <div class="weather-card">
+                    <div class="weather-header">
+                        <label for="cityInput" class="weather-label" data-uz="Shahar" data-en="City">Shahar</label>
+                        <input type="text" id="cityInput" class="city-input" placeholder="Tashkent">
+                    </div>
+                    <div class="weather-content">
+                        <div class="weather-icon" id="weatherIcon">☀️</div>
+                        <div class="weather-info">
+                            <div class="temp" id="temperature">22°C</div>
+                            <div class="weather-desc" id="weatherDesc">Ochiq</div>
+                        </div>
+                    </div>
+                    <div class="city-name" id="cityName">G'uzor</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Currency Cards (Statik - aylanmasligi) -->
+        <section class="currency-section">
+            <h2 class="section-title" data-uz="Valyuta Kurslar" data-en="Currency Rates">Valyuta Kurslar</h2>
+            
+            <div class="currency-cards">
+                <!-- USD -->
+                <div class="currency-card">
+                    <!-- <div class="currency-flag">🇺🇸</div> -->
+                    <div class="currency-name">USD</div>
+                    <div class="currency-country" data-uz="AQSH DOLLARI" data-en="US DOLLAR">AQSH DOLLARI</div>
+                    <div class="currency-rate" id="usdRate">12,285.16</div>
+                    <div class="currency-change negative" id="usdChange">-59.45</div>
+                </div>
+
+                <!-- EUR -->
+                <div class="currency-card">
+                    <!-- <div class="currency-flag">🇪🇺</div> -->
+                    <div class="currency-name">EUR</div>
+                    <div class="currency-country" data-uz="EVRO SONI" data-en="EURO">EVRO SONI</div>
+                    <div class="currency-rate" id="eurRate">14,514.92</div>
+                    <div class="currency-change positive" id="eurChange">+13.71</div>
+                </div>
+
+                <!-- GBP -->
+                <div class="currency-card">
+                    <!-- <div class="currency-flag">🇬🇧</div> -->
+                    <div class="currency-name">GBP</div>
+                    <div class="currency-country" data-uz="BRITANIYA FUNT STERI" data-en="BRITISH POUND">BRITANIYA FUNT STERI</div>
+                    <div class="currency-rate" id="gbpRate">16,760.64</div>
+                    <div class="currency-change negative" id="gbpChange">-18.15</div>
+                </div>
+
+                <!-- RUB -->
+                <div class="currency-card">
+                    <!-- <div class="currency-flag">🇷🇺</div> -->
+                    <div class="currency-name">RUB</div>
+                    <div class="currency-country" data-uz="ROSSIYA RUBLI" data-en="RUSSIAN RUBLE">ROSSIYA RUBLI</div>
+                    <div class="currency-rate" id="rubRate">148.62</div>
+                    <div class="currency-change negative" id="rubChange">-1.08</div>
+                </div>
+
+                <!-- CNY -->
+                <div class="currency-card">
+                    <!-- <div class="currency-flag">🇨🇳</div> -->
+                    <div class="currency-name">CNY</div>
+                    <div class="currency-country" data-uz="XITOY YYUAN" data-en="CHINESE YUAN">XITOY YUAN</div>
+                    <div class="currency-rate" id="cnyRate">1,726.87</div>
+                    <div class="currency-change negative" id="cnyChange">-6.41</div>
+                </div>
+
+                <!-- JPY -->
+                <div class="currency-card">
+                    <!-- <div class="currency-flag">🇯🇵</div> -->
+                    <div class="currency-name">JPY</div>
+                    <div class="currency-country" data-uz="YAPON YENASI" data-en="JAPANESE YEN">YAPON YENASI</div>
+                    <div class="currency-rate" id="jpyRate">83.59</div>
+                    <div class="currency-change negative" id="jpyChange">-0.18</div>
+                </div>
+
+                <!-- KZT -->
+                <div class="currency-card">
+                    <!-- <div class="currency-flag">🇰🇿</div> -->
+                    <div class="currency-name">KZT</div>
+                    <div class="currency-country" data-uz="QOZOG'ISTON TENGES" data-en="KAZAKHSTAN TENGE">QOZOG'ISTON TENGES</div>
+                    <div class="currency-rate" id="kztRate">22.74</div>
+                    <div class="currency-change negative" id="kztChange">-0.09</div>
+                </div>
+
+                <!-- BTC -->
+                <div class="currency-card">
+                    <!-- <div class="currency-flag">₿</div> -->
+                    <div class="currency-name">BTC</div>
+                    <div class="currency-country" data-uz="BITCOIN" data-en="BITCOIN">BITCOIN</div>
+                    <div class="currency-rate" id="btcRate">94,500</div>
+                    <div class="currency-change positive" id="btcChange">+5.2%</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Currency Chart -->
+        <section class="diagram-section">
+            <h2 class="section-title" data-uz="Valyuta Diagramma" data-en="Currency Chart">Valyuta Diagramma</h2>
+            <div id="chartContainer" class="chart-container">
+                <canvas id="currencyChart"></canvas>
+            </div>
+        </section>  
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <a href="https://t.me/haydarov_jsx" target="_blank" class="telegram-icon">   
+            <svg class="telegram-logo" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="120" cy="120" r="120" fill="url(#grad)"/>
+                <defs>
+                    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#1e00ff;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#00b3ff;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <path d="M50 120C50 84.7 78.7 56 114 56C136 56 156 66 168.5 82L80 140C70 130 50 115 50 120Z" fill="white"/>
+                <path d="M120 190C156.3 190 185 161.3 185 125C185 88.7 156.3 60 120 60C83.7 60 55 88.7 55 125C55 161.3 83.7 190 120 190Z" fill="none" stroke="#00a8e8" stroke-width="2"/>
+                <path d="M100 130L155 80L110 120L100 170Z" fill="white"/>
+            </svg>
+            Bog'lanish uchun <br> Telegram
+        </a>
+        <div class="footer-info" data-uz="© 2025 FutureCurrency | Futuristik Valyuta Bozori" data-en="© 2025 FutureCurrency | Futuristic Currency Market">© 2025 FutureCurrency</div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
